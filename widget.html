@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Understanding Variables</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/widget-page.css">
+  <style>
+    * { font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;}
+    .variable-widget { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 20px; border-radius: 15px; margin: 20px 0; }
+    .variable-box { background: white; border: 3px solid #667eea; border-radius: 10px; padding: 20px; text-align: center; margin: 20px auto; max-width: 250px; transition: all 0.3s ease; }
+    .variable-box:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(102,126,234,0.3); }
+    .variable-name { font-size: 1.2em; color: #667eea; font-weight: 600; margin-bottom: 10px; word-break: break-word; }
+    .variable-value { font-size: 2em; color: #764ba2; font-weight: 600; min-height: 60px; display: flex; align-items: center; justify-content: center; word-break: break-word; padding: 0 10px; }
+    .controls { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; }
+    .input-group { display: flex; flex-direction: column; gap: 10px; }
+    .widget-input { width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 1em; font-family: 'Poppins', sans-serif; box-sizing: border-box; }
+    .widget-input:focus { outline: none; border-color: #667eea; }
+    .widget-button { width: 100%; background: #667eea; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-size: 1em; font-weight: 600; cursor: pointer; transition: all 0.3s ease; font-family: 'Poppins', sans-serif; }
+    .widget-button:hover { background: #764ba2; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(102,126,234,0.4); }
+    .widget-button:active { transform: translateY(0); }
+    .widget-message { text-align: center; padding: 15px; border-radius: 8px; margin-top: 15px; font-weight: 500; background: #d4edda; color: #155724; opacity: 0; transition: opacity 0.3s; word-break: break-word; }
+    .widget-message.show { opacity: 1; }
+    @media (min-width: 600px) {
+      .variable-widget { padding: 30px; }
+      .variable-box { padding: 30px; }
+      .variable-value { font-size: 2.5em; }
+      .input-group { flex-direction: row; }
+      .widget-input { width: auto; flex: 1; }
+      .widget-button { width: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="column column-md">
+    <section>
+      <div class="text">
+        <h1>Understanding Variables</h1>
+        <p><strong>What is a variable?</strong></p>
+        <p>A variable is like a labeled box that stores information. You can put something in the box, check what's inside, or replace it with something new!</p>
+        <p>In programming, we give each variable a <strong>name</strong> and a <strong>value</strong>.</p>
+      </div>
+      <button class="button-semantic button-primary button-continue">
+        <span class="button-text">Continue</span>
+        <svg class="button-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 8L14.59 6.59L9 12.17V0H7V12.17L1.42 6.58L0 8L8 16L16 8Z" fill="white" />
+        </svg>
+      </button>
+    </section>
+
+    <section>
+      <div class="text">
+        <h2>Try It Yourself!</h2>
+        <p>Use the interactive box below to store and change values in a variable.</p>
+      </div>
+      <div class="widget variable-widget">
+        <div class="variable-box">
+          <div class="variable-name" id="varName">myVariable</div>
+          <div class="variable-value" id="varValue">0</div>
+        </div>
+        <div class="controls">
+          <div class="input-group">
+            <input type="text" class="widget-input" id="nameInput" placeholder="Variable name (e.g., score, age)" value="myVariable">
+            <button class="widget-button" onclick="changeName()">Change Name</button>
+          </div>
+          <div class="input-group">
+            <input type="text" class="widget-input" id="valueInput" placeholder="Enter any value (number or text)">
+            <button class="widget-button" onclick="changeValue()">Store Value</button>
+          </div>
+        </div>
+        <div class="widget-message" id="message"></div>
+      </div>
+      <button class="button-semantic button-primary button-continue">
+        <span class="button-text">Continue</span>
+        <svg class="button-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 8L14.59 6.59L9 12.17V0H7V12.17L1.42 6.58L0 8L8 16L16 8Z" fill="white" />
+        </svg>
+      </button>
+    </section>
+
+    <section>
+      <div class="text">
+        <h2>What You Learned</h2>
+        <p>1. Variables have a <strong>name</strong> so you can find them later</p>
+        <p>2. Variables store a <strong>value</strong> that can be a number, word, or anything!</p>
+        <p>3. You can <strong>change</strong> the value anytime you want</p>
+        <p>Great job! You now understand the basics of variables in programming.</p>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    let WidgetPage;
+    try {
+      const module = await import("../js/WidgetPage.js");
+      WidgetPage = module.WidgetPage;
+    } catch (e) {
+      console.log("Running in standalone mode");
+    }
+    
+    let currentValue = 0;
+    
+    window.changeName = function() {
+      console.log('changeName function called');
+      const nameInput = document.getElementById('nameInput');
+      const varName = document.getElementById('varName');
+      const varValue = document.getElementById('varValue');
+      console.log('nameInput element:', nameInput);
+      console.log('varName element:', varName);
+      
+      if (!nameInput || !varName) {
+        console.error('Elements not found!');
+        return;
+      }
+      
+      const newName = nameInput.value.trim();
+      console.log('New name value:', newName);
+      
+      if (newName) {
+        varName.textContent = newName;
+        varName.innerHTML = newName;
+        varValue.textContent = '0';
+        varValue.innerHTML = '0';
+        currentValue = 0;
+        console.log('Name updated to:', newName);
+        showMessage(`Variable name changed to "${newName}"!`);
+      } else {
+        showMessage('Please enter a variable name!');
+      }
+    }
+    
+    window.changeValue = function() {
+      const valueInput = document.getElementById('valueInput');
+      const varValue = document.getElementById('varValue');
+      const newValue = valueInput.value.trim();
+      if (newValue) {
+        varValue.textContent = newValue;
+        currentValue = isNaN(newValue) ? newValue : Number(newValue);
+        showMessage(`Stored new value: ${newValue}`);
+        valueInput.value = '';
+      }
+    }
+    
+    function showMessage(text) {
+      const message = document.getElementById('message');
+      if (message) {
+        message.textContent = text;
+        message.classList.add('show');
+        setTimeout(() => message.classList.remove('show'), 3000);
+      }
+    }
+    
+    document.addEventListener("DOMContentLoaded", () => {
+      if (WidgetPage) {
+        const widgetPage = new WidgetPage("understanding-variables", document.body);
+      }
+      
+      // Enable Enter key functionality
+      document.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          if (e.target.id === 'valueInput') window.changeValue();
+          if (e.target.id === 'nameInput') window.changeName();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
